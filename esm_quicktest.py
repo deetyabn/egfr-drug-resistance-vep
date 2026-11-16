@@ -5,9 +5,11 @@ import json
 import os
 import random
 import warnings
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 import numpy as np
 import pandas as pd
@@ -21,7 +23,7 @@ from sklearn.linear_model import Ridge
 from sklearn.metrics import mean_absolute_error, r2_score
 
 
-ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0]
+ALPHAS = [0.01, 0.1, 1.0, 10.0, 100.0, 300.0, 1000.0, 3000.0, 10000.0]
 
 PUBCHEM_ALIASES = {
     "azd3759": "zolertinib",
@@ -161,6 +163,9 @@ def prepare_data(df, use_rdkit=True, fingerprint_bits=256, smiles_cache=None):
         raise ValueError(f"Input CSV is missing required columns: {missing}")
 
     df = df.copy()
+    # Retain a stable link to the input file before filtering or resetting the
+    # DataFrame index.  `row_id` is a run-local identifier used in every output.
+    df["source_row_index"] = df.index.to_numpy()
     df["sequence"] = df["sequence"].astype(str).str.upper().str.strip()
     df["wt"] = df["wt"].astype(str).str.upper().str.strip()
     df["mut"] = df["mut"].astype(str).str.upper().str.strip()
@@ -168,6 +173,7 @@ def prepare_data(df, use_rdkit=True, fingerprint_bits=256, smiles_cache=None):
     df["position"] = pd.to_numeric(df["position"], errors="raise").astype(int)
     df["response"] = pd.to_numeric(df["response"], errors="coerce")
     df = df.dropna(subset=["response"]).reset_index(drop=True)
+    df["row_id"] = np.arange(len(df), dtype=int)
 
     valid_aa = set("ACDEFGHIKLMNPQRSTVWY")
     mutants = []
@@ -188,6 +194,10 @@ def prepare_data(df, use_rdkit=True, fingerprint_bits=256, smiles_cache=None):
         mutants.append(mutant_seq)
 
     df["mutant_sequence"] = mutants
+    df["variant_id"] = (
+        df["position"].astype(str) + ":" + df["wt"] + ">" + df["mut"]
+        + ":" + df["drug"]
+    )
 
     drug_features = None
     if use_rdkit:
@@ -265,13 +275,69 @@ def safe_spearman(y_true, y_pred):
     return float(value) if np.isfinite(value) else float("nan")
 
 
+def regression_metrics(y_true, y_pred):
+    """Return comparable regression metrics without failing on constant targets."""
+    y_true = np.asarray(y_true)
+    y_pred = np.asarray(y_pred)
+    return {
+        "n": int(len(y_true)),
+        "mae": float(mean_absolute_error(y_true, y_pred)),
+        "rmse": float(np.sqrt(np.mean((y_true - y_pred) ** 2))),
+        "spearman": safe_spearman(y_true, y_pred),
+        "r2": float(r2_score(y_true, y_pred)) if len(y_true) > 1 else float("nan"),
+    }
+
+
 def evaluate(y_true, y_pred, label):
+    metrics = regression_metrics(y_true, y_pred)
     print(f"\n{label}")
-    print(f"  N:       {len(y_true)}")
-    print(f"  MAE:     {mean_absolute_error(y_true, y_pred):.4f}")
-    print(f"  Spearman:{safe_spearman(y_true, y_pred):.4f}")
-    if len(y_true) > 1:
-        print(f"  R2:      {r2_score(y_true, y_pred):.4f}")
+    print(f"  N:       {metrics['n']}")
+    print(f"  MAE:     {metrics['mae']:.4f}")
+    print(f"  RMSE:    {metrics['rmse']:.4f}")
+    print(f"  Spearman:{metrics['spearman']:.4f}")
+    print(f"  R2:      {metrics['r2']:.4f}")
+    return metrics
+
+
+def audit_splits(df, train_idx, val_idx, test_idx):
+    """Fail fast unless rows and residue positions are split disjointly."""
+    split_indices = {
+        "train": np.asarray(train_idx),
+        "validation": np.asarray(val_idx),
+        "test": np.asarray(test_idx),
+    }
+    all_indices = np.concatenate(list(split_indices.values()))
+    if len(np.unique(all_indices)) != len(all_indices):
+        raise RuntimeError("A row appears in more than one split.")
+    if set(all_indices) != set(range(len(df))):
+        raise RuntimeError("The split assignments do not cover every prepared row.")
+
+    positions = {
+        name: set(df.iloc[idx]["position"].tolist())
+        for name, idx in split_indices.items()
+    }
+    for left, right in (("train", "validation"), ("train", "test"),
+                        ("validation", "test")):
+        overlap = positions[left] & positions[right]
+        if overlap:
+            raise RuntimeError(
+                f"Position leakage between {left} and {right}: "
+                f"{sorted(overlap)[:10]}"
+            )
+
+    return pd.DataFrame([
+        {"split": name, "n_rows": len(idx), "n_positions": len(positions[name])}
+        for name, idx in split_indices.items()
+    ])
+
+
+def drug_mean_baseline(train_drugs, train_y, target_drugs):
+    """Training-only drug mean, with the global train mean as a safe fallback."""
+    means = pd.DataFrame({"drug": train_drugs, "response": train_y}).groupby(
+        "drug"
+    )["response"].mean()
+    global_mean = float(np.mean(train_y))
+    return np.asarray([means.get(drug, global_mean) for drug in target_drugs])
 
 
 def main():
@@ -294,6 +360,10 @@ def main():
         "--smiles_cache", default=None,
         help="JSON cache for PubChem lookups (default: OUTPUT_DIR/drug_smiles_cache.json)",
     )
+    parser.add_argument(
+        "--run_id", default=None,
+        help="Optional label written into every result file (default: generated UUID).",
+    )
     args = parser.parse_args()
 
     if not 0 < args.test_size < 1 or not 0 < args.val_size < 1:
@@ -302,6 +372,7 @@ def main():
     set_seed(args.seed)
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
+    run_id = args.run_id or str(uuid4())
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     print(f"Device: {device}")
@@ -327,13 +398,14 @@ def main():
     train_idx, val_idx, test_idx = split_by_position(
         df, args.test_size, args.val_size, args.seed
     )
+    split_audit = audit_splits(df, train_idx, val_idx, test_idx)
+    print("\nSplit audit")
+    print(split_audit.to_string(index=False))
 
     # Standardize using training data only. Apply the same transform to val/test.
     scaler = StandardScaler()
     X_train = scaler.fit_transform(X[train_idx])
     X_val = scaler.transform(X[val_idx])
-    X_test = scaler.transform(X[test_idx])
-
     # Select regularization strength using validation Spearman correlation.
     best_alpha = None
     best_score = -np.inf
@@ -344,8 +416,12 @@ def main():
         reg.fit(X_train, y[train_idx])
         val_pred = reg.predict(X_val)
         score = safe_spearman(y[val_idx], val_pred)
-        validation_results.append({"alpha": alpha, "val_spearman": score,
-                                   "val_mae": mean_absolute_error(y[val_idx], val_pred)})
+        validation_results.append({
+            "run_id": run_id,
+            "alpha": alpha,
+            "val_spearman": score,
+            "val_mae": mean_absolute_error(y[val_idx], val_pred),
+        })
         print(f"alpha={alpha:7.3g} | val Spearman={score:.4f} | "
               f"val MAE={mean_absolute_error(y[val_idx], val_pred):.4f}")
         if np.isfinite(score) and score > best_score:
@@ -367,40 +443,85 @@ def main():
     final_model.fit(X_trainval, y[trainval_idx])
     test_pred = final_model.predict(X_test_final)
 
-    evaluate(y[test_idx], test_pred, "Held-out residue test performance")
+    ridge_metrics = evaluate(y[test_idx], test_pred, "Held-out residue test performance")
+
+    # Every baseline is fit using train + validation only.  This makes the
+    # comparison honest while keeping the test residue positions untouched.
+    baseline_predictions = {
+        "zero": np.zeros(len(test_idx), dtype=float),
+        "global_trainval_mean": np.full(len(test_idx), np.mean(y[trainval_idx])),
+        "drug_trainval_mean": drug_mean_baseline(
+            df.iloc[trainval_idx]["drug"], y[trainval_idx], df.iloc[test_idx]["drug"]
+        ),
+        "ridge": test_pred,
+    }
+    baseline_metrics = []
+    for method, prediction in baseline_predictions.items():
+        metrics = regression_metrics(y[test_idx], prediction)
+        metrics.update({"run_id": run_id, "method": method})
+        baseline_metrics.append(metrics)
+    baseline_metrics_df = pd.DataFrame(baseline_metrics)[
+        ["run_id", "method", "n", "mae", "rmse", "spearman", "r2"]
+    ]
+    print("\nHeld-out test comparison")
+    print(baseline_metrics_df.drop(columns="run_id").to_string(index=False))
 
     # Per-drug metrics; useful because studies may have different score distributions.
     test_output = df.iloc[test_idx][
-        ["position", "wt", "mut", "drug", "response"]
+        ["row_id", "source_row_index", "variant_id", "position", "wt", "mut", "drug", "response"]
     ].copy()
+    test_output.insert(0, "run_id", run_id)
+    test_output["split"] = "test"
     test_output["prediction"] = test_pred
     test_output.to_csv(output_dir / "test_predictions.csv", index=False)
 
     per_drug = []
     for drug, group in test_output.groupby("drug"):
-        per_drug.append({
-            "drug": drug,
-            "n": len(group),
-            "spearman": safe_spearman(group["response"], group["prediction"]),
-            "mae": mean_absolute_error(group["response"], group["prediction"]),
-        })
+        metrics = regression_metrics(group["response"], group["prediction"])
+        metrics.update({"run_id": run_id, "drug": drug, "method": "ridge"})
+        per_drug.append(metrics)
     pd.DataFrame(per_drug).to_csv(output_dir / "per_drug_metrics.csv", index=False)
     pd.DataFrame(validation_results).to_csv(
         output_dir / "validation_alpha_results.csv", index=False
     )
+    baseline_metrics_df.to_csv(output_dir / "test_baseline_metrics.csv", index=False)
 
     # Save split metadata to make the evaluation reproducible.
     split_df = pd.DataFrame({
-        "row_index": np.concatenate([train_idx, val_idx, test_idx]),
+        "row_id": np.concatenate([train_idx, val_idx, test_idx]),
         "split": (["train"] * len(train_idx) + ["validation"] * len(val_idx)
                   + ["test"] * len(test_idx)),
     })
-    split_df["position"] = df.iloc[split_df["row_index"]]["position"].to_numpy()
+    split_df = split_df.merge(
+        df[["row_id", "source_row_index", "variant_id", "position", "wt", "mut", "drug", "response"]],
+        on="row_id", how="left", validate="one_to_one",
+    )
+    split_df.insert(0, "run_id", run_id)
     split_df.to_csv(output_dir / "split_assignments.csv", index=False)
+    split_audit.insert(0, "run_id", run_id)
+    split_audit.to_csv(output_dir / "split_audit.csv", index=False)
 
-    print(f"\nSelected alpha: {best_alpha}")
+    run_metadata = {
+        "run_id": run_id,
+        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "input_file": str(Path(args.input).resolve()),
+        "n_prepared_rows": int(len(df)),
+        "n_unique_positions": int(df["position"].nunique()),
+        "seed": args.seed,
+        "test_size": args.test_size,
+        "val_size": args.val_size,
+        "alpha_grid": ALPHAS,
+        "selected_alpha": best_alpha,
+        "ridge_test_metrics": ridge_metrics,
+    }
+    (output_dir / "run_metadata.json").write_text(
+        json.dumps(run_metadata, indent=2, sort_keys=True) + "\n"
+    )
+
+    print(f"\nRun ID: {run_id}")
+    print(f"Selected alpha: {best_alpha}")
     print(f"Saved results to: {output_dir.resolve()}")
-    print("Important: compare models on exactly the same residue-level splits.")
+    print("Important: compare models only when their run IDs and split assignments match.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,4 @@
+run_id,split,n_rows,n_positions
+esm_ridge_new,train,17359,772
+esm_ridge_new,validation,4361,194
+esm_ridge_new,test,5592,242

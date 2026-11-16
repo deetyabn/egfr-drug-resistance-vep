@@ -1,0 +1,14 @@
+{
+  "input": "cleaned_datasets/esm_input.csv",
+  "external_test": "cleaned_datasets/robichaux_long.csv",
+  "output_dir": "results/all_in_one_full_29194507",
+  "esm_cache": "features/esm2_t6_variant_embeddings.npz",
+  "structure_features": "features/static_structure_features.csv",
+  "drug_features": "features/drug_morgan_rdkit.csv",
+  "feature_sets": "mutation,structure,mutation+structure,esm_wt,esm_mut,esm_delta,mutation+esm_delta,esm_delta+structure,mutation+esm_delta+structure",
+  "drug_modes": "identity,morgan",
+  "models": "ridge,elasticnet,svr,extratrees",
+  "n_repeats": 5,
+  "test_fraction": 0.2,
+  "interactions": true
+}

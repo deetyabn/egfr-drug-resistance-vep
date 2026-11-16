@@ -1,0 +1,174 @@
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+[08:50:53] DEPRECATION WARNING: please use MorganGenerator
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:25: ConstantInputWarning: An input array is constant; the correlation coefficient is not defined.
+  return np.nan if len(y) < 3 or np.std(p) == 0 else float(spearmanr(y, p).statistic)
+/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/run_egfr_ablations.py:115: RuntimeWarning: Mean of empty slice
+  macro={k:float(np.nanmean([r[k] for r in per_drug])) for k in ["mae","rmse","spearman","r2"]}
