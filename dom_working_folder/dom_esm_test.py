@@ -92,6 +92,46 @@ def prepare_data(path):
     return df
 
 
+def amino_acid_features(df):
+    """40 identity flags plus mutant-minus-reference property changes."""
+    amino_acids = "ACDEFGHIKLMNPQRSTVWY"
+
+    # Hydrophobicity, molecular mass (Da), and coarse charge.
+    # Mass approximates size; histidine is treated as neutral.
+    properties = np.array([
+        [ 1.8,  89.0932,  0],  # A
+        [ 2.5, 121.1582,  0],  # C
+        [-3.5, 133.1027, -1],  # D
+        [-3.5, 147.1293, -1],  # E
+        [ 2.8, 165.1891,  0],  # F
+        [-0.4,  75.0666,  0],  # G
+        [-3.2, 155.1546,  0],  # H
+        [ 4.5, 131.1729,  0],  # I
+        [-3.9, 146.1876,  1],  # K
+        [ 3.8, 131.1729,  0],  # L
+        [ 1.9, 149.2113,  0],  # M
+        [-3.5, 132.1179,  0],  # N
+        [-1.6, 115.1305,  0],  # P
+        [-3.5, 146.1445,  0],  # Q
+        [-4.5, 174.2010,  1],  # R
+        [-0.8, 105.0926,  0],  # S
+        [-0.7, 119.1192,  0],  # T
+        [ 4.2, 117.1463,  0],  # V
+        [-0.9, 204.2252,  0],  # W
+        [-1.3, 181.1885,  0],  # Y
+    ], dtype=np.float32)
+
+    wt = np.array([amino_acids.index(aa) for aa in df["wt"]])
+    mut = np.array([amino_acids.index(aa) for aa in df["mut"]])
+    identity = np.eye(20, dtype=np.float32)
+
+    return np.column_stack([
+        identity[wt],
+        identity[mut],
+        properties[mut] - properties[wt],
+    ])
+
+
 def mutation_features(df, args, device):
     columns = ["sequence", "position", "wt", "mut"]
     variants = df[columns].drop_duplicates().sort_values(columns).reset_index(drop=True)
@@ -158,6 +198,7 @@ def task_metrics(frame, predictions):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--representation",choices=["esm", "amino-acid"],default="esm",)
     parser.add_argument("--backend", choices=["fair-esm", "transformers"], default="transformers")
     parser.add_argument("--feature_mode", choices=["additive", "interaction"], required=True)
     parser.add_argument("--input", default=str(ROOT / "cleaned_datasets/modeling_v1/egfr_modeling.csv"))
@@ -175,9 +216,13 @@ def main():
         raise FileExistsError(f"Use a new results directory: {output}")
     train, val, test = [np.flatnonzero(df["split"].eq(s)) for s in ["train", "validation", "test"]]
     tasks = sorted(df.iloc[train]["task_id"].unique())
-    device = "cuda" if torch.cuda.is_available() else "cpu"
-    print(f"Backend: {args.backend}; mode: {args.feature_mode}; device: {device}")
-    mutation, cache_path = mutation_features(df, args, device)
+    if args.representation == "amino-acid":
+        mutation, cache_path = amino_acid_features(df), None
+        print(f"Representation: amino-acid; mode: {args.feature_mode}")
+    else:
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        print(f"Backend: {args.backend}; mode: {args.feature_mode}; device: {device}")
+        mutation, cache_path = mutation_features(df, args, device)
 
     def matrices(fit_rows, predict_rows):
         scaler = StandardScaler().fit(mutation[fit_rows])
@@ -221,7 +266,9 @@ def main():
               "split_assignments.csv": df[["protein_id", "task_id", "position", "split"]]}
     for name, table in tables.items():
         table.to_csv(output / name, index=False)
-    config = {**vars(args), "selected_alpha": float(best["alpha"]), "tasks": tasks,
+    config = {**vars(args), "backend": args.backend if args.representation == "esm" else None,
+             "model": args.model if args.representation == "esm" else None, "selected_alpha": float(best["alpha"]), 
+             "tasks": tasks,
               "mutation_cache": str(cache_path), "task_weighting": "equal",
               "input_sha256": hashlib.sha256(Path(args.input).read_bytes()).hexdigest()}
     (output / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
