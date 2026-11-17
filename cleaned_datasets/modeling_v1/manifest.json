@@ -1,0 +1,14 @@
+{
+  "source_file": "cleaned_datasets/egfr_observations.csv",
+  "source_sha256": "61c2e83f3e292bbfd0a331637f5a17a3c5193550741b1fa2d0ce24eaa9a6ef43",
+  "reference_sha256": "dbb4583267ad40a7dfd854ee3c44ce4be38e137d0570e3eb76cf1854a74e7246",
+  "aggregation": "Median published score within task and substitution",
+  "metadata_policy": "Retain flagged observations; preserve review flag",
+  "sequence_representation": "Canonical reference proxy; experimental sequence backgrounds unverified",
+  "target_scaling": "Within task; mean and population SD fitted to training rows only",
+  "split_rule": "Shared canonical position; seed 42 outer, 43 inner; 20% test, 20% of remainder validation",
+  "position_splits_sha256": "319af49833cc091002fb8c0b0a772374dc5673434303600848e19b205cf2d769",
+  "n_source_observations": 27312,
+  "n_protein_rows": 26779,
+  "n_positions": 1208
+}

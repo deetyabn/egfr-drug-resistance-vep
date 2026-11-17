@@ -1,0 +1,5 @@
+task_id,response_center,response_scale,n_train
+Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,-0.0033311739952184174,1.007501982033196,13998
+Kim__afatinib_3nM_10d__Kim_PC9_exon19del,-0.3006901127674189,1.435731388450314,1019
+Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,-0.10250339647191012,1.6027342834872522,979
+Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,-0.45155369977482757,1.7656991891678921,1019
