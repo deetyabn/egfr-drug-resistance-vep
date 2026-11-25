@@ -1,0 +1,2 @@
+endpoint,positions,rows,mae_without_3d,mae_with_3d,delta_mae,ci_low,ci_high,p_two_sided,shared_alpha,bootstrap_draws,permutation_draws,seed
+Equal-study MAE improvement,235,5258,0.7159537234569392,0.7160927802111792,-0.00013905675423999227,-0.00032872040706385724,5.593825355936841e-05,0.16058394160583941,100000,5000,10000,42
