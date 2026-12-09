@@ -1,0 +1,2 @@
+test_rows,test_positions,mae_full_minus_kinase,ci_low,ci_high,p_two_sided_position_swap,bootstrap_draws,swap_draws,seed
+943,53,0.00023734669113780504,-0.010893581455770586,0.01117136345486084,0.968003199680032,5000,10000,42

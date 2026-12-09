@@ -1,4 +1,5 @@
 {
+  "raw_data_dir": "data/raw",
   "source_file": "cleaned_datasets/egfr_observations.csv",
   "source_sha256": "61c2e83f3e292bbfd0a331637f5a17a3c5193550741b1fa2d0ce24eaa9a6ef43",
   "reference_sha256": "dbb4583267ad40a7dfd854ee3c44ce4be38e137d0570e3eb76cf1854a74e7246",

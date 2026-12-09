@@ -1,0 +1,3 @@
+entry,chain,position,residue,ligand,resolution_A,nearest_sidechain_ligand_A,protein_neighbors_4p5A,polar_neighbors_3p5A,source,neighbors_at_common_resolved_positions
+2ITY,A,858,LEU,gefitinib,3.42,11.744729944564604,3,0,https://www.rcsb.org/structure/2ITY,3
+2ITZ,A,858,ARG,gefitinib,2.8,11.623476502993025,6,2,https://www.rcsb.org/structure/2ITZ,6

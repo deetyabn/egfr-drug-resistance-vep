@@ -1,0 +1,21 @@
+model,spearman,mae,task_id,study,assay_condition,rows
+Simple AA | Additive,0.05831692708974844,0.7706399756088632,Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,Hayes,erlotinib_200nM_10d,4276
+ESM-2 | Additive,0.04837598352400624,0.7744222447279774,Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,Hayes,erlotinib_200nM_10d,4276
+Simple AA | Interaction,0.06564866271290515,0.77058599493214,Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,Hayes,erlotinib_200nM_10d,4276
+ESM-2 | Interaction,0.08878921255499506,0.770055331630367,Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,Hayes,erlotinib_200nM_10d,4276
+Condition median,,0.7708733581379864,Hayes__erlotinib_200nM_10d__Hayes_full_length_ORF,Hayes,erlotinib_200nM_10d,4276
+Simple AA | Additive,0.13897079089042863,0.7505234984421596,Kim__afatinib_3nM_10d__Kim_PC9_exon19del,Kim,afatinib_3nM_10d,329
+ESM-2 | Additive,0.19797006314909793,0.7386202149999817,Kim__afatinib_3nM_10d__Kim_PC9_exon19del,Kim,afatinib_3nM_10d,329
+Simple AA | Interaction,0.1474099998384088,0.7503422247822543,Kim__afatinib_3nM_10d__Kim_PC9_exon19del,Kim,afatinib_3nM_10d,329
+ESM-2 | Interaction,0.22292002237513395,0.7389763124602428,Kim__afatinib_3nM_10d__Kim_PC9_exon19del,Kim,afatinib_3nM_10d,329
+Condition median,,0.7502556718190899,Kim__afatinib_3nM_10d__Kim_PC9_exon19del,Kim,afatinib_3nM_10d,329
+Simple AA | Additive,-0.01806358216637149,0.5670729797505162,Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,Kim,osimertinib_8nM_10d_T790M,324
+ESM-2 | Additive,0.142466019246205,0.5583352161026143,Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,Kim,osimertinib_8nM_10d_T790M,324
+Simple AA | Interaction,-0.014470942130986115,0.5670462374680557,Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,Kim,osimertinib_8nM_10d_T790M,324
+ESM-2 | Interaction,0.16967637797359159,0.5585342195228091,Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,Kim,osimertinib_8nM_10d_T790M,324
+Condition median,,0.5642172836450049,Kim__osimertinib_8nM_10d_T790M__Kim_PC9_exon19del_T790M,Kim,osimertinib_8nM_10d_T790M,324
+Simple AA | Additive,0.1071597967845665,0.699107283042513,Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,Kim,osimertinib_8nM_10d,329
+ESM-2 | Additive,0.29406014328173125,0.6742200630956774,Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,Kim,osimertinib_8nM_10d,329
+Simple AA | Interaction,0.11131779438488892,0.6990600572371832,Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,Kim,osimertinib_8nM_10d,329
+ESM-2 | Interaction,0.30483154624306674,0.6727126724344378,Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,Kim,osimertinib_8nM_10d,329
+Condition median,,0.6992565919325203,Kim__osimertinib_8nM_10d__Kim_PC9_exon19del,Kim,osimertinib_8nM_10d,329

@@ -1,5 +1,9 @@
 /references/
-/dom_working_folder/esm_feature_cache/
-/dom_working_folder/results_*/
-
-!/dom_working_folder/results_figures/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+/.venv/
+/.conda/
+/.cache/
+/logs/
+/features/esm_site_cache/

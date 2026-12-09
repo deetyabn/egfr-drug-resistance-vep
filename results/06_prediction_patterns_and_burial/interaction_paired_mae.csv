@@ -1,0 +1,2 @@
+rows,positions,alpha,mae_gain_control_minus_interaction,ci_low,ci_high,p_two_sided,requested_bootstrap_draws,valid_bootstrap_draws,swap_draws,seed
+5258,235,100000,4.316559938912919e-05,-7.625631276958159e-06,9.745170740255788e-05,0.10938906109389061,5000,5000,10000,42

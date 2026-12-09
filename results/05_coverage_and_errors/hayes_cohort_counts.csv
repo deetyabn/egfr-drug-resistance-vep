@@ -1,0 +1,7 @@
+split,in_uniprot_kinase_domain,rows,positions
+test,False,3333,182
+test,True,943,53
+train,False,10982,604
+train,True,2799,156
+validation,False,2784,153
+validation,True,713,40
