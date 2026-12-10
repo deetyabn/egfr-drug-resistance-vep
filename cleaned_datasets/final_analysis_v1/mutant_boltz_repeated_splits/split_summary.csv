@@ -1,0 +1,6 @@
+repeat,seed,test_positions,train_positions,path
+0,20261202,231,922,cleaned_datasets/final_analysis_v1/mutant_boltz_repeated_splits/position_splits_repeat_00.csv
+1,20261203,231,922,cleaned_datasets/final_analysis_v1/mutant_boltz_repeated_splits/position_splits_repeat_01.csv
+2,20261204,231,922,cleaned_datasets/final_analysis_v1/mutant_boltz_repeated_splits/position_splits_repeat_02.csv
+3,20261205,231,922,cleaned_datasets/final_analysis_v1/mutant_boltz_repeated_splits/position_splits_repeat_03.csv
+4,20261206,231,922,cleaned_datasets/final_analysis_v1/mutant_boltz_repeated_splits/position_splits_repeat_04.csv

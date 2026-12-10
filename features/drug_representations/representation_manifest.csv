@@ -1,0 +1,5 @@
+representation,path,n_drugs,n_numeric_features
+ecfp4_2048,/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/features/drug_representations/drug_ecfp4_2048.csv,18,2048
+ecfp6_2048,/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/features/drug_representations/drug_ecfp6_2048.csv,18,2048
+rdkit2d,/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/features/drug_representations/drug_rdkit2d.csv,18,217
+ecfp6_rdkit2d,/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/features/drug_representations/drug_ecfp6_rdkit2d.csv,18,2265

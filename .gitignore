@@ -7,3 +7,4 @@ __pycache__/
 /.cache/
 /logs/
 /features/esm_site_cache/
+features/esm3_variant_embeddings.npz
