@@ -1,0 +1,20 @@
+{
+  "input": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/cleaned_datasets/modeling_v1/egfr_modeling.csv",
+  "external_test": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/cleaned_datasets/robichaux_long.csv",
+  "output_dir": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/paper_mutant_boltz/runs/wt_plus_delta_context",
+  "esm_cache": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/features/esm3_variant_embeddings.npz",
+  "structure_features": null,
+  "boltz_features": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/paper_mutant_boltz/inputs/wt_plus_delta_context.csv",
+  "drug_features": null,
+  "feature_sets": "mutation+esm_delta+boltz",
+  "drug_modes": "identity",
+  "models": "svr",
+  "n_repeats": 5,
+  "test_fraction": 0.2,
+  "split_assignments": "/home/deetyabn/orcd/scratch/egfr-drug-resistance-vep/cleaned_datasets/modeling_v1/position_splits.csv",
+  "kinase_start": 712,
+  "kinase_end": 979,
+  "train_region": "all",
+  "evaluation_region": "all",
+  "interactions": false
+}

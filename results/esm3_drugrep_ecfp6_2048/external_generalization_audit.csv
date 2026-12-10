@@ -1,0 +1,2 @@
+main_rows,model_fit_rows_after_external_position_exclusion,external_rows,external_positions,main_external_position_overlap,fit_external_position_overlap,external_shared_drugs,external_unseen_drugs,external_rows_shared_drugs,external_rows_unseen_drugs,kinase_start,kinase_end,train_region,evaluation_region,fit_rows_selected,internal_rows_selected,split_assignments
+26093,26093,486,20,0,0,3,15,81,405,712,979,all,all,26093,26093,/orcd/scratch/orcd/014/deetyabn/egfr-drug-resistance-vep/cleaned_datasets/final_analysis_v1/position_splits.csv

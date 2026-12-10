@@ -1,0 +1,2 @@
+wt_rows,mutant_rows,matched_rows,wt_only,mutant_only,mutant_low_confidence_plddt_lt50,mutant_high_confidence_plddt_ge70,modeling_rows,modeling_rows_covered,modeling_variant_coverage
+21973,21973,21973,0,0,0.22118053975333363,0.6431529604514632,26779,26779,1.0
